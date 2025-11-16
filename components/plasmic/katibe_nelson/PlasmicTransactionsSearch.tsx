@@ -8986,7 +8986,7 @@ function PlasmicTransactionsSearch__RenderFunc(props: {
                                 const accountType =
                                   $state.filterTransactionType === "settlement"
                                     ? "organization"
-                                    : account.account + "&type=deposit";
+                                    : account.account + "&type=";
                                 let baseUrl =
                                   $state.completedPayout === false
                                     ? "https://apigw.paziresh24.com/v1/n8n-nelson/webhook/future-transactions"
