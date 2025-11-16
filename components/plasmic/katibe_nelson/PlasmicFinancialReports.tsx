@@ -906,9 +906,23 @@ function PlasmicFinancialReports__RenderFunc(props: {
               sty.text__dalvH
             )}
           >
-            {
-              "\u0645\u0648\u062c\u0648\u062f\u06cc \u0642\u0627\u0628\u0644 \u0628\u0631\u062f\u0627\u0634\u062a"
-            }
+            <React.Fragment>
+              {(() => {
+                try {
+                  return $state.apiGetbalance.data.data.balance < 0
+                    ? `بدهی`
+                    : `موجودی قابل برداشت`;
+                } catch (e) {
+                  if (
+                    e instanceof TypeError ||
+                    e?.plasmicType === "PlasmicUndefinedDataError"
+                  ) {
+                    return "\u0645\u0648\u062c\u0648\u062f\u06cc \u0642\u0627\u0628\u0644 \u0628\u0631\u062f\u0627\u0634\u062a";
+                  }
+                  throw e;
+                }
+              })()}
+            </React.Fragment>
           </div>
           {(() => {
             try {
